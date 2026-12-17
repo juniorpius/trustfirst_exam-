@@ -1,0 +1,72 @@
+erDiagram
+    User ||--o| Seller : "owns profile"
+    User ||--o{ Transaction : "creates as buyer"
+    Seller ||--o{ SocialAccount : "declares"
+    Seller ||--o{ Transaction : "receives"
+    Transaction ||--o| Complaint : "has"
+    User o|--o{ Complaint : "reviews as admin"
+
+    User {
+        Int id PK "auto-increment"
+        String name "VARCHAR(100), required"
+        String email UK "VARCHAR(254), normalized"
+        String password "VARCHAR(60), bcrypt hash, private"
+        Role role "BUYER | SELLER | ADMIN"
+        DateTime createdAt "default now"
+        DateTime updatedAt "auto-updated"
+    }
+
+    Seller {
+        Int id PK "auto-increment"
+        Int userId FK,UK "User.id, one profile per user"
+        String businessName "VARCHAR(150), required"
+        String description "VARCHAR(2000), optional"
+        String phone "VARCHAR(16), required"
+        String location "VARCHAR(200), required"
+        VerificationStatus verificationStatus "default PENDING"
+        String verificationNote "VARCHAR(2000), optional, private"
+        DateTime verifiedAt "optional"
+        DateTime createdAt "default now"
+        DateTime updatedAt "auto-updated"
+    }
+
+    SocialAccount {
+        Int id PK "auto-increment"
+        Int sellerId FK "Seller.id"
+        SocialPlatform platform "composite unique with username"
+        String username "VARCHAR(100), normalized"
+        String profileUrl "VARCHAR(500), HTTP(S)"
+        DateTime createdAt "default now"
+        DateTime updatedAt "auto-updated"
+    }
+
+    Transaction {
+        Int id PK "auto-increment"
+        Int buyerId FK "User.id, BUYER"
+        Int sellerId FK "Seller.id"
+        String productName "VARCHAR(150), required"
+        String description "VARCHAR(2000), optional"
+        Decimal amount "DECIMAL(14,2), CHECK greater than 0"
+        String currency "VARCHAR(3), default RWF"
+        String deliveryLocation "VARCHAR(200), required"
+        DateTime deliveryDate "future on creation"
+        String paymentReference "VARCHAR(150), optional, user-declared"
+        TransactionStatus status "default PENDING"
+        DateTime createdAt "default now"
+        DateTime updatedAt "auto-updated"
+    }
+
+    Complaint {
+        Int id PK "auto-increment"
+        Int transactionId FK,UK "Transaction.id, one complaint"
+        ComplaintCategory category "required"
+        String description "VARCHAR(3000), required"
+        String evidenceReference "VARCHAR(500), optional, private"
+        ComplaintStatus status "default PENDING"
+        String adminResponse "VARCHAR(3000), optional until review"
+        Int reviewedById FK "User.id, optional ADMIN"
+        DateTime resolvedAt "optional until final decision"
+        TransactionStatus previousTransactionStatus "saved for dispute restoration"
+        DateTime createdAt "default now"
+        DateTime updatedAt "auto-updated"
+    }

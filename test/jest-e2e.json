@@ -1,0 +1,11 @@
+{
+  "rootDir": "..",
+  "preset": "ts-jest",
+  "testEnvironment": "node",
+  "testMatch": ["<rootDir>/test/**/*.e2e-spec.ts"],
+  "setupFiles": ["<rootDir>/test/setup-env.ts"],
+  "testTimeout": 30000,
+  "transform": {
+    "^.+\\.tsx?$": ["ts-jest", { "tsconfig": "test/tsconfig.json" }]
+  }
+}

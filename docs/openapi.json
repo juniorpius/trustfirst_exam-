@@ -1,0 +1,4395 @@
+{
+  "openapi": "3.0.0",
+  "paths": {
+    "/api/v1/auth/register": {
+      "post": {
+        "description": "Creates an account with a bcrypt password hash. Email addresses are trimmed and lowercased. ADMIN registration is forbidden.\n\nPublic; no token required.",
+        "operationId": "AuthController_register",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RegisterDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful operation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "id": 1,
+                    "name": "Pius",
+                    "email": "pius@example.com",
+                    "role": "SELLER",
+                    "createdAt": "2026-12-17T08:00:00.000Z",
+                    "updatedAt": "2026-12-17T08:00:00.000Z"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input or invalid business operation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "statusCode": 400,
+                    "message": "Invalid input or invalid business operation.",
+                    "error": "Bad Request"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing, invalid or expired bearer token.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "statusCode": 401,
+                    "message": "Missing, invalid or expired bearer token.",
+                    "error": "Unauthorized"
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "You are not authorized to perform this action.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "statusCode": 403,
+                    "message": "You are not authorized to perform this action.",
+                    "error": "Forbidden"
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Record not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "statusCode": 404,
+                    "message": "Record not found.",
+                    "error": "Not Found"
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Duplicate record or conflicting state.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "statusCode": 409,
+                    "message": "Duplicate record or conflicting state.",
+                    "error": "Conflict"
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many authentication requests. Try again later.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "statusCode": 429,
+                    "message": "Too many authentication requests. Try again later.",
+                    "error": "Too Many Requests"
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "An unexpected error occurred.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "statusCode": 500,
+                    "message": "An unexpected error occurred.",
+                    "error": "Internal Server Error"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "summary": "Register a buyer or seller",
+        "tags": [
+          "Authentication"
+        ]
+      }
+    },
+    "/api/v1/auth/login": {
+      "post": {
+        "description": "Copy accessToken into Swagger Authorize. Requests are rate limited by client IP. Tokens expire after the configured lifetime.\n\nPublic; no token required.",
+        "operationId": "AuthController_login",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LoginDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful operation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "accessToken": "eyJ...copy-the-full-token",
+                    "user": {
+                      "id": 1,
+                      "name": "Pius",
+                      "email": "pius@example.com",
+                      "role": "SELLER",
+                      "createdAt": "2026-12-17T08:00:00.000Z",
+                      "updatedAt": "2026-12-17T08:00:00.000Z"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input or invalid business operation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "statusCode": 400,
+                    "message": "Invalid input or invalid business operation.",
+                    "error": "Bad Request"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing, invalid or expired bearer token.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "statusCode": 401,
+                    "message": "Missing, invalid or expired bearer token.",
+                    "error": "Unauthorized"
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "You are not authorized to perform this action.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "statusCode": 403,
+                    "message": "You are not authorized to perform this action.",
+                    "error": "Forbidden"
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Record not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "statusCode": 404,
+                    "message": "Record not found.",
+                    "error": "Not Found"
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Duplicate record or conflicting state.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "statusCode": 409,
+                    "message": "Duplicate record or conflicting state.",
+                    "error": "Conflict"
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many authentication requests. Try again later.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "statusCode": 429,
+                    "message": "Too many authentication requests. Try again later.",
+                    "error": "Too Many Requests"
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "An unexpected error occurred.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "statusCode": 500,
+                    "message": "An unexpected error occurred.",
+                    "error": "Internal Server Error"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "summary": "Log in and obtain a JWT",
+        "tags": [
+          "Authentication"
+        ]
+      }
+    },
+    "/api/v1/auth/me": {
+      "get": {
+        "description": "Returns current account details, including your role. Password hashes are excluded.\n\nJWT required. Roles: BUYER, SELLER, ADMIN.",
+        "operationId": "AuthController_me",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful operation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "id": 1,
+                    "name": "Pius",
+                    "email": "pius@example.com",
+                    "role": "SELLER",
+                    "createdAt": "2026-12-17T08:00:00.000Z",
+                    "updatedAt": "2026-12-17T08:00:00.000Z"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input or invalid business operation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "statusCode": 400,
+                    "message": "Invalid input or invalid business operation.",
+                    "error": "Bad Request"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing, invalid or expired bearer token.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "statusCode": 401,
+                    "message": "Missing, invalid or expired bearer token.",
+                    "error": "Unauthorized"
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "You are not authorized to perform this action.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "statusCode": 403,
+                    "message": "You are not authorized to perform this action.",
+                    "error": "Forbidden"
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Record not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "statusCode": 404,
+                    "message": "Record not found.",
+                    "error": "Not Found"
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Duplicate record or conflicting state.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "statusCode": 409,
+                    "message": "Duplicate record or conflicting state.",
+                    "error": "Conflict"
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many authentication requests. Try again later.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "statusCode": 429,
+                    "message": "Too many authentication requests. Try again later.",
+                    "error": "Too Many Requests"
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "An unexpected error occurred.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "statusCode": 500,
+                    "message": "An unexpected error occurred.",
+                    "error": "Internal Server Error"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "jwt": []
+          }
+        ],
+        "summary": "View your own account",
+        "tags": [
+          "Authentication"
+        ]
+      }
+    },
+    "/api/v1/sellers": {
+      "post": {
+        "description": "One profile per seller user. Verification starts at PENDING; userId is derived from the JWT.\n\nJWT required. Roles: SELLER.",
+        "operationId": "SellersController_create",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateSellerDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful operation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "id": 1,
+                    "businessName": "Pius Phones",
+                    "description": "We sell smartphones and accessories.",
+                    "phone": "0780000000",
+                    "location": "Kigali",
+                    "verificationStatus": "PENDING",
+                    "verifiedAt": null,
+                    "createdAt": "2026-12-17T08:00:00.000Z",
+                    "updatedAt": "2026-12-17T08:00:00.000Z",
+                    "socialAccounts": [],
+                    "userId": 1,
+                    "verificationNote": null
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input or invalid business operation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "statusCode": 400,
+                    "message": "Invalid input or invalid business operation.",
+                    "error": "Bad Request"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing, invalid or expired bearer token.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "statusCode": 401,
+                    "message": "Missing, invalid or expired bearer token.",
+                    "error": "Unauthorized"
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "You are not authorized to perform this action.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "statusCode": 403,
+                    "message": "You are not authorized to perform this action.",
+                    "error": "Forbidden"
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Record not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "statusCode": 404,
+                    "message": "Record not found.",
+                    "error": "Not Found"
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Duplicate record or conflicting state.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "statusCode": 409,
+                    "message": "Duplicate record or conflicting state.",
+                    "error": "Conflict"
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many authentication requests. Try again later.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "statusCode": 429,
+                    "message": "Too many authentication requests. Try again later.",
+                    "error": "Too Many Requests"
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "An unexpected error occurred.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "statusCode": 500,
+                    "message": "An unexpected error occurred.",
+                    "error": "Internal Server Error"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "jwt": []
+          }
+        ],
+        "summary": "Create your business profile",
+        "tags": [
+          "Sellers"
+        ]
+      },
+      "get": {
+        "description": "Search by business name or social username and filter by platform/status. Business contact information is public; user email and review notes are private. Verification records a manual review and does not guarantee seller honesty.\n\nPublic; no token required.",
+        "operationId": "SellersController_search",
+        "parameters": [
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "minimum": 1,
+              "maximum": 1000000,
+              "default": 1,
+              "example": 1,
+              "type": "integer"
+            }
+          },
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "minimum": 1,
+              "maximum": 100,
+              "default": 10,
+              "example": 10,
+              "type": "integer"
+            }
+          },
+          {
+            "name": "search",
+            "required": false,
+            "in": "query",
+            "description": "Case-insensitive business name or normalized social username search.",
+            "schema": {
+              "maxLength": 150,
+              "example": "Pius",
+              "type": "string"
+            }
+          },
+          {
+            "name": "platform",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "example": "INSTAGRAM",
+              "type": "string",
+              "enum": [
+                "INSTAGRAM",
+                "FACEBOOK",
+                "TIKTOK",
+                "WHATSAPP",
+                "OTHER"
+              ]
+            }
+          },
+          {
+            "name": "verificationStatus",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "example": "VERIFIED",
+              "type": "string",
+              "enum": [
+                "PENDING",
+                "VERIFIED",
+                "REJECTED",
+                "SUSPENDED"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful operation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "data": [
+                      {
+                        "id": 1,
+                        "businessName": "Pius Phones",
+                        "description": "We sell smartphones and accessories.",
+                        "phone": "0780000000",
+                        "location": "Kigali",
+                        "verificationStatus": "VERIFIED",
+                        "verifiedAt": "2026-12-17T08:00:00.000Z",
+                        "createdAt": "2026-12-17T08:00:00.000Z",
+                        "updatedAt": "2026-12-17T08:00:00.000Z",
+                        "socialAccounts": []
+                      }
+                    ],
+                    "meta": {
+                      "page": 1,
+                      "limit": 10,
+                      "total": 1,
+                      "totalPages": 1
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input or invalid business operation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "statusCode": 400,
+                    "message": "Invalid input or invalid business operation.",
+                    "error": "Bad Request"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing, invalid or expired bearer token.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "statusCode": 401,
+                    "message": "Missing, invalid or expired bearer token.",
+                    "error": "Unauthorized"
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "You are not authorized to perform this action.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "statusCode": 403,
+                    "message": "You are not authorized to perform this action.",
+                    "error": "Forbidden"
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Record not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "statusCode": 404,
+                    "message": "Record not found.",
+                    "error": "Not Found"
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Duplicate record or conflicting state.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "statusCode": 409,
+                    "message": "Duplicate record or conflicting state.",
+                    "error": "Conflict"
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many authentication requests. Try again later.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "statusCode": 429,
+                    "message": "Too many authentication requests. Try again later.",
+                    "error": "Too Many Requests"
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "An unexpected error occurred.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "statusCode": 500,
+                    "message": "An unexpected error occurred.",
+                    "error": "Internal Server Error"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "summary": "Search public sellers",
+        "tags": [
+          "Sellers"
+        ]
+      }
+    },
+    "/api/v1/sellers/me": {
+      "get": {
+        "description": "Includes your verification note and declared social accounts.\n\nJWT required. Roles: SELLER.",
+        "operationId": "SellersController_mine",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful operation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "id": 1,
+                    "businessName": "Pius Phones",
+                    "description": "We sell smartphones and accessories.",
+                    "phone": "0780000000",
+                    "location": "Kigali",
+                    "verificationStatus": "VERIFIED",
+                    "verifiedAt": "2026-12-17T08:00:00.000Z",
+                    "createdAt": "2026-12-17T08:00:00.000Z",
+                    "updatedAt": "2026-12-17T08:00:00.000Z",
+                    "socialAccounts": [],
+                    "userId": 1,
+                    "verificationNote": "Demonstration seller information reviewed."
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input or invalid business operation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "statusCode": 400,
+                    "message": "Invalid input or invalid business operation.",
+                    "error": "Bad Request"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing, invalid or expired bearer token.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "statusCode": 401,
+                    "message": "Missing, invalid or expired bearer token.",
+                    "error": "Unauthorized"
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "You are not authorized to perform this action.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "statusCode": 403,
+                    "message": "You are not authorized to perform this action.",
+                    "error": "Forbidden"
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Record not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "statusCode": 404,
+                    "message": "Record not found.",
+                    "error": "Not Found"
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Duplicate record or conflicting state.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "statusCode": 409,
+                    "message": "Duplicate record or conflicting state.",
+                    "error": "Conflict"
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many authentication requests. Try again later.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "statusCode": 429,
+                    "message": "Too many authentication requests. Try again later.",
+                    "error": "Too Many Requests"
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "An unexpected error occurred.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "statusCode": 500,
+                    "message": "An unexpected error occurred.",
+                    "error": "Internal Server Error"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "jwt": []
+          }
+        ],
+        "summary": "View your private seller profile",
+        "tags": [
+          "Sellers"
+        ]
+      }
+    },
+    "/api/v1/sellers/admin/all": {
+      "get": {
+        "description": "Includes safe user information and private verification notes. Filter verificationStatus=PENDING to review new or changed seller profiles.\n\nJWT required. Roles: ADMIN.",
+        "operationId": "SellersController_all",
+        "parameters": [
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "minimum": 1,
+              "maximum": 1000000,
+              "default": 1,
+              "example": 1,
+              "type": "integer"
+            }
+          },
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "minimum": 1,
+              "maximum": 100,
+              "default": 10,
+              "example": 10,
+              "type": "integer"
+            }
+          },
+          {
+            "name": "search",
+            "required": false,
+            "in": "query",
+            "description": "Case-insensitive business name or normalized social username search.",
+            "schema": {
+              "maxLength": 150,
+              "example": "Pius",
+              "type": "string"
+            }
+          },
+          {
+            "name": "platform",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "example": "INSTAGRAM",
+              "type": "string",
+              "enum": [
+                "INSTAGRAM",
+                "FACEBOOK",
+                "TIKTOK",
+                "WHATSAPP",
+                "OTHER"
+              ]
+            }
+          },
+          {
+            "name": "verificationStatus",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "example": "VERIFIED",
+              "type": "string",
+              "enum": [
+                "PENDING",
+                "VERIFIED",
+                "REJECTED",
+                "SUSPENDED"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful operation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "data": [
+                      {
+                        "id": 1,
+                        "businessName": "Pius Phones",
+                        "description": "We sell smartphones and accessories.",
+                        "phone": "0780000000",
+                        "location": "Kigali",
+                        "verificationStatus": "VERIFIED",
+                        "verifiedAt": "2026-12-17T08:00:00.000Z",
+                        "createdAt": "2026-12-17T08:00:00.000Z",
+                        "updatedAt": "2026-12-17T08:00:00.000Z",
+                        "socialAccounts": [],
+                        "userId": 1,
+                        "verificationNote": "Reviewed by administrator.",
+                        "user": {
+                          "id": 1,
+                          "name": "Pius",
+                          "email": "pius@example.com",
+                          "role": "SELLER",
+                          "createdAt": "2026-12-17T08:00:00.000Z",
+                          "updatedAt": "2026-12-17T08:00:00.000Z"
+                        }
+                      }
+                    ],
+                    "meta": {
+                      "page": 1,
+                      "limit": 10,
+                      "total": 1,
+                      "totalPages": 1
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input or invalid business operation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "statusCode": 400,
+                    "message": "Invalid input or invalid business operation.",
+                    "error": "Bad Request"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing, invalid or expired bearer token.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "statusCode": 401,
+                    "message": "Missing, invalid or expired bearer token.",
+                    "error": "Unauthorized"
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "You are not authorized to perform this action.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "statusCode": 403,
+                    "message": "You are not authorized to perform this action.",
+                    "error": "Forbidden"
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Record not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "statusCode": 404,
+                    "message": "Record not found.",
+                    "error": "Not Found"
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Duplicate record or conflicting state.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "statusCode": 409,
+                    "message": "Duplicate record or conflicting state.",
+                    "error": "Conflict"
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many authentication requests. Try again later.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "statusCode": 429,
+                    "message": "Too many authentication requests. Try again later.",
+                    "error": "Too Many Requests"
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "An unexpected error occurred.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "statusCode": 500,
+                    "message": "An unexpected error occurred.",
+                    "error": "Internal Server Error"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "jwt": []
+          }
+        ],
+        "summary": "Review all seller profiles",
+        "tags": [
+          "Sellers"
+        ]
+      }
+    },
+    "/api/v1/sellers/{id}": {
+      "get": {
+        "description": "Returns business details, current verification status and seller-declared social accounts. External account ownership is not independently verified.\n\nPublic; no token required.",
+        "operationId": "SellersController_findOne",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "description": "Positive integer resource identifier returned by a create or list endpoint.",
+            "schema": {
+              "example": 1,
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful operation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "id": 1,
+                    "businessName": "Pius Phones",
+                    "description": "We sell smartphones and accessories.",
+                    "phone": "0780000000",
+                    "location": "Kigali",
+                    "verificationStatus": "VERIFIED",
+                    "verifiedAt": "2026-12-17T08:00:00.000Z",
+                    "createdAt": "2026-12-17T08:00:00.000Z",
+                    "updatedAt": "2026-12-17T08:00:00.000Z",
+                    "socialAccounts": []
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input or invalid business operation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "statusCode": 400,
+                    "message": "Invalid input or invalid business operation.",
+                    "error": "Bad Request"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing, invalid or expired bearer token.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "statusCode": 401,
+                    "message": "Missing, invalid or expired bearer token.",
+                    "error": "Unauthorized"
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "You are not authorized to perform this action.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "statusCode": 403,
+                    "message": "You are not authorized to perform this action.",
+                    "error": "Forbidden"
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Record not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "statusCode": 404,
+                    "message": "Record not found.",
+                    "error": "Not Found"
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Duplicate record or conflicting state.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "statusCode": 409,
+                    "message": "Duplicate record or conflicting state.",
+                    "error": "Conflict"
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many authentication requests. Try again later.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "statusCode": 429,
+                    "message": "Too many authentication requests. Try again later.",
+                    "error": "Too Many Requests"
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "An unexpected error occurred.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "statusCode": 500,
+                    "message": "An unexpected error occurred.",
+                    "error": "Internal Server Error"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "summary": "View a public seller profile",
+        "tags": [
+          "Sellers"
+        ]
+      },
+      "patch": {
+        "description": "Owner only. Changed business fields reset VERIFIED or REJECTED profiles to PENDING. A suspended profile remains suspended. Verification fields cannot be supplied.\n\nJWT required. Roles: SELLER.",
+        "operationId": "SellersController_update",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "description": "Positive integer resource identifier returned by a create or list endpoint.",
+            "schema": {
+              "example": 1,
+              "type": "number"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateSellerDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful operation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "id": 1,
+                    "businessName": "Pius Phones",
+                    "description": "We sell smartphones and accessories.",
+                    "phone": "0780000000",
+                    "location": "Kigali",
+                    "verificationStatus": "PENDING",
+                    "verifiedAt": null,
+                    "createdAt": "2026-12-17T08:00:00.000Z",
+                    "updatedAt": "2026-12-17T08:00:00.000Z",
+                    "socialAccounts": []
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input or invalid business operation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "statusCode": 400,
+                    "message": "Invalid input or invalid business operation.",
+                    "error": "Bad Request"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing, invalid or expired bearer token.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "statusCode": 401,
+                    "message": "Missing, invalid or expired bearer token.",
+                    "error": "Unauthorized"
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "You are not authorized to perform this action.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "statusCode": 403,
+                    "message": "You are not authorized to perform this action.",
+                    "error": "Forbidden"
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Record not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "statusCode": 404,
+                    "message": "Record not found.",
+                    "error": "Not Found"
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Duplicate record or conflicting state.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "statusCode": 409,
+                    "message": "Duplicate record or conflicting state.",
+                    "error": "Conflict"
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many authentication requests. Try again later.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "statusCode": 429,
+                    "message": "Too many authentication requests. Try again later.",
+                    "error": "Too Many Requests"
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "An unexpected error occurred.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "statusCode": 500,
+                    "message": "An unexpected error occurred.",
+                    "error": "Internal Server Error"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "jwt": []
+          }
+        ],
+        "summary": "Update your business profile",
+        "tags": [
+          "Sellers"
+        ]
+      },
+      "delete": {
+        "description": "Owner only. Explicitly removes declared social accounts. Any existing transaction prevents profile deletion to preserve history.\n\nJWT required. Roles: SELLER.",
+        "operationId": "SellersController_remove",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "description": "Positive integer resource identifier returned by a create or list endpoint.",
+            "schema": {
+              "example": 1,
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Deleted; no response body."
+          },
+          "400": {
+            "description": "Invalid input or invalid business operation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "statusCode": 400,
+                    "message": "Invalid input or invalid business operation.",
+                    "error": "Bad Request"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing, invalid or expired bearer token.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "statusCode": 401,
+                    "message": "Missing, invalid or expired bearer token.",
+                    "error": "Unauthorized"
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "You are not authorized to perform this action.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "statusCode": 403,
+                    "message": "You are not authorized to perform this action.",
+                    "error": "Forbidden"
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Record not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "statusCode": 404,
+                    "message": "Record not found.",
+                    "error": "Not Found"
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Duplicate record or conflicting state.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "statusCode": 409,
+                    "message": "Duplicate record or conflicting state.",
+                    "error": "Conflict"
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many authentication requests. Try again later.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "statusCode": 429,
+                    "message": "Too many authentication requests. Try again later.",
+                    "error": "Too Many Requests"
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "An unexpected error occurred.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "statusCode": 500,
+                    "message": "An unexpected error occurred.",
+                    "error": "Internal Server Error"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "jwt": []
+          }
+        ],
+        "summary": "Delete your unused business profile",
+        "tags": [
+          "Sellers"
+        ]
+      }
+    },
+    "/api/v1/sellers/{id}/verify": {
+      "patch": {
+        "description": "Administrator manual review. A private note is required for every decision. Suspension prevents new purchases while preserving existing history.\n\nJWT required. Roles: ADMIN.",
+        "operationId": "SellersController_verify",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "description": "Positive integer resource identifier returned by a create or list endpoint.",
+            "schema": {
+              "example": 1,
+              "type": "number"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VerifySellerDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful operation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "id": 1,
+                    "businessName": "Pius Phones",
+                    "description": "We sell smartphones and accessories.",
+                    "phone": "0780000000",
+                    "location": "Kigali",
+                    "verificationStatus": "VERIFIED",
+                    "verifiedAt": "2026-12-17T08:00:00.000Z",
+                    "createdAt": "2026-12-17T08:00:00.000Z",
+                    "updatedAt": "2026-12-17T08:00:00.000Z",
+                    "socialAccounts": [],
+                    "userId": 1,
+                    "verificationNote": "Demonstration seller information reviewed."
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input or invalid business operation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "statusCode": 400,
+                    "message": "Invalid input or invalid business operation.",
+                    "error": "Bad Request"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing, invalid or expired bearer token.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "statusCode": 401,
+                    "message": "Missing, invalid or expired bearer token.",
+                    "error": "Unauthorized"
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "You are not authorized to perform this action.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "statusCode": 403,
+                    "message": "You are not authorized to perform this action.",
+                    "error": "Forbidden"
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Record not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "statusCode": 404,
+                    "message": "Record not found.",
+                    "error": "Not Found"
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Duplicate record or conflicting state.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "statusCode": 409,
+                    "message": "Duplicate record or conflicting state.",
+                    "error": "Conflict"
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many authentication requests. Try again later.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "statusCode": 429,
+                    "message": "Too many authentication requests. Try again later.",
+                    "error": "Too Many Requests"
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "An unexpected error occurred.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "statusCode": 500,
+                    "message": "An unexpected error occurred.",
+                    "error": "Internal Server Error"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "jwt": []
+          }
+        ],
+        "summary": "Approve, reject or suspend a seller",
+        "tags": [
+          "Sellers"
+        ]
+      }
+    },
+    "/api/v1/social-accounts": {
+      "post": {
+        "description": "sellerId comes from your JWT. Adding an account triggers another review for previously verified/rejected sellers. Accounts are seller-declared.\n\nJWT required. Roles: SELLER.",
+        "operationId": "SocialAccountsController_create",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateSocialAccountDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful operation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "id": 1,
+                    "sellerId": 1,
+                    "platform": "INSTAGRAM",
+                    "username": "pius_phones_rw",
+                    "profileUrl": "https://www.instagram.com/pius_phones_rw/",
+                    "createdAt": "2026-12-17T08:00:00.000Z",
+                    "updatedAt": "2026-12-17T08:00:00.000Z"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input or invalid business operation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "statusCode": 400,
+                    "message": "Invalid input or invalid business operation.",
+                    "error": "Bad Request"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing, invalid or expired bearer token.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "statusCode": 401,
+                    "message": "Missing, invalid or expired bearer token.",
+                    "error": "Unauthorized"
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "You are not authorized to perform this action.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "statusCode": 403,
+                    "message": "You are not authorized to perform this action.",
+                    "error": "Forbidden"
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Record not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "statusCode": 404,
+                    "message": "Record not found.",
+                    "error": "Not Found"
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Duplicate record or conflicting state.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "statusCode": 409,
+                    "message": "Duplicate record or conflicting state.",
+                    "error": "Conflict"
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many authentication requests. Try again later.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "statusCode": 429,
+                    "message": "Too many authentication requests. Try again later.",
+                    "error": "Too Many Requests"
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "An unexpected error occurred.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "statusCode": 500,
+                    "message": "An unexpected error occurred.",
+                    "error": "Internal Server Error"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "jwt": []
+          }
+        ],
+        "summary": "Declare a social selling account",
+        "tags": [
+          "Social Accounts"
+        ]
+      }
+    },
+    "/api/v1/social-accounts/seller/{sellerId}": {
+      "get": {
+        "description": "Public list. Registration does not establish independent verification of external account ownership.\n\nPublic; no token required.",
+        "operationId": "SocialAccountsController_list",
+        "parameters": [
+          {
+            "name": "sellerId",
+            "required": true,
+            "in": "path",
+            "description": "Positive integer sellerId identifier returned by a create or list endpoint.",
+            "schema": {
+              "example": 1,
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful operation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": [
+                    {
+                      "id": 1,
+                      "sellerId": 1,
+                      "platform": "INSTAGRAM",
+                      "username": "pius_phones_rw",
+                      "profileUrl": "https://www.instagram.com/pius_phones_rw/",
+                      "createdAt": "2026-12-17T08:00:00.000Z",
+                      "updatedAt": "2026-12-17T08:00:00.000Z"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input or invalid business operation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "statusCode": 400,
+                    "message": "Invalid input or invalid business operation.",
+                    "error": "Bad Request"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing, invalid or expired bearer token.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "statusCode": 401,
+                    "message": "Missing, invalid or expired bearer token.",
+                    "error": "Unauthorized"
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "You are not authorized to perform this action.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "statusCode": 403,
+                    "message": "You are not authorized to perform this action.",
+                    "error": "Forbidden"
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Record not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "statusCode": 404,
+                    "message": "Record not found.",
+                    "error": "Not Found"
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Duplicate record or conflicting state.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "statusCode": 409,
+                    "message": "Duplicate record or conflicting state.",
+                    "error": "Conflict"
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many authentication requests. Try again later.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "statusCode": 429,
+                    "message": "Too many authentication requests. Try again later.",
+                    "error": "Too Many Requests"
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "An unexpected error occurred.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "statusCode": 500,
+                    "message": "An unexpected error occurred.",
+                    "error": "Internal Server Error"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "summary": "List a seller’s declared social accounts",
+        "tags": [
+          "Social Accounts"
+        ]
+      }
+    },
+    "/api/v1/social-accounts/{id}": {
+      "patch": {
+        "description": "Owner only. A material change triggers another review. Suspended sellers stay suspended.\n\nJWT required. Roles: SELLER.",
+        "operationId": "SocialAccountsController_update",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "description": "Positive integer resource identifier returned by a create or list endpoint.",
+            "schema": {
+              "example": 1,
+              "type": "number"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateSocialAccountDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful operation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "id": 1,
+                    "sellerId": 1,
+                    "platform": "INSTAGRAM",
+                    "username": "pius_phones_rw",
+                    "profileUrl": "https://www.instagram.com/pius_phones_rw/",
+                    "createdAt": "2026-12-17T08:00:00.000Z",
+                    "updatedAt": "2026-12-17T08:00:00.000Z"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input or invalid business operation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "statusCode": 400,
+                    "message": "Invalid input or invalid business operation.",
+                    "error": "Bad Request"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing, invalid or expired bearer token.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "statusCode": 401,
+                    "message": "Missing, invalid or expired bearer token.",
+                    "error": "Unauthorized"
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "You are not authorized to perform this action.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "statusCode": 403,
+                    "message": "You are not authorized to perform this action.",
+                    "error": "Forbidden"
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Record not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "statusCode": 404,
+                    "message": "Record not found.",
+                    "error": "Not Found"
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Duplicate record or conflicting state.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "statusCode": 409,
+                    "message": "Duplicate record or conflicting state.",
+                    "error": "Conflict"
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many authentication requests. Try again later.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "statusCode": 429,
+                    "message": "Too many authentication requests. Try again later.",
+                    "error": "Too Many Requests"
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "An unexpected error occurred.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "statusCode": 500,
+                    "message": "An unexpected error occurred.",
+                    "error": "Internal Server Error"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "jwt": []
+          }
+        ],
+        "summary": "Update your social account",
+        "tags": [
+          "Social Accounts"
+        ]
+      },
+      "delete": {
+        "description": "Owner only. Removing reviewed account information also triggers another review. Existing transactions remain accessible.\n\nJWT required. Roles: SELLER.",
+        "operationId": "SocialAccountsController_remove",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "description": "Positive integer resource identifier returned by a create or list endpoint.",
+            "schema": {
+              "example": 1,
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Deleted; no response body."
+          },
+          "400": {
+            "description": "Invalid input or invalid business operation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "statusCode": 400,
+                    "message": "Invalid input or invalid business operation.",
+                    "error": "Bad Request"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing, invalid or expired bearer token.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "statusCode": 401,
+                    "message": "Missing, invalid or expired bearer token.",
+                    "error": "Unauthorized"
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "You are not authorized to perform this action.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "statusCode": 403,
+                    "message": "You are not authorized to perform this action.",
+                    "error": "Forbidden"
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Record not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "statusCode": 404,
+                    "message": "Record not found.",
+                    "error": "Not Found"
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Duplicate record or conflicting state.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "statusCode": 409,
+                    "message": "Duplicate record or conflicting state.",
+                    "error": "Conflict"
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many authentication requests. Try again later.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "statusCode": 429,
+                    "message": "Too many authentication requests. Try again later.",
+                    "error": "Too Many Requests"
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "An unexpected error occurred.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "statusCode": 500,
+                    "message": "An unexpected error occurred.",
+                    "error": "Internal Server Error"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "jwt": []
+          }
+        ],
+        "summary": "Remove your declared social account",
+        "tags": [
+          "Social Accounts"
+        ]
+      }
+    },
+    "/api/v1/transactions": {
+      "post": {
+        "description": "Buyer only; seller must currently be VERIFIED. buyerId comes from the JWT. Delivery must be in the future. Product, amount, buyer and seller cannot be edited later.\n\nJWT required. Roles: BUYER.",
+        "operationId": "TransactionsController_create",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateTransactionDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful operation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "id": 1,
+                    "buyerId": 2,
+                    "sellerId": 1,
+                    "productName": "Samsung Galaxy A54",
+                    "description": "128GB smartphone in good condition",
+                    "amount": "180000.00",
+                    "currency": "RWF",
+                    "deliveryLocation": "Kigali",
+                    "deliveryDate": "2026-12-24T11:36:35.015Z",
+                    "paymentReference": null,
+                    "status": "PENDING",
+                    "createdAt": "2026-12-17T08:00:00.000Z",
+                    "updatedAt": "2026-12-17T08:00:00.000Z"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input or invalid business operation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "statusCode": 400,
+                    "message": "Invalid input or invalid business operation.",
+                    "error": "Bad Request"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing, invalid or expired bearer token.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "statusCode": 401,
+                    "message": "Missing, invalid or expired bearer token.",
+                    "error": "Unauthorized"
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "You are not authorized to perform this action.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "statusCode": 403,
+                    "message": "You are not authorized to perform this action.",
+                    "error": "Forbidden"
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Record not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "statusCode": 404,
+                    "message": "Record not found.",
+                    "error": "Not Found"
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Duplicate record or conflicting state.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "statusCode": 409,
+                    "message": "Duplicate record or conflicting state.",
+                    "error": "Conflict"
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many authentication requests. Try again later.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "statusCode": 429,
+                    "message": "Too many authentication requests. Try again later.",
+                    "error": "Too Many Requests"
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "An unexpected error occurred.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "statusCode": 500,
+                    "message": "An unexpected error occurred.",
+                    "error": "Internal Server Error"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "jwt": []
+          }
+        ],
+        "summary": "Create a purchase record",
+        "tags": [
+          "Transactions"
+        ]
+      },
+      "get": {
+        "description": "Buyers see their purchases; sellers see their business transactions; administrators see all transactions. Existing history remains available after seller suspension.\n\nJWT required. Roles: BUYER, SELLER, ADMIN.",
+        "operationId": "TransactionsController_list",
+        "parameters": [
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "minimum": 1,
+              "maximum": 1000000,
+              "default": 1,
+              "example": 1,
+              "type": "integer"
+            }
+          },
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "minimum": 1,
+              "maximum": 100,
+              "default": 10,
+              "example": 10,
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful operation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "data": [
+                      {
+                        "id": 1,
+                        "buyerId": 2,
+                        "sellerId": 1,
+                        "productName": "Samsung Galaxy A54",
+                        "description": "128GB smartphone in good condition",
+                        "amount": "180000.00",
+                        "currency": "RWF",
+                        "deliveryLocation": "Kigali",
+                        "deliveryDate": "2026-12-24T11:36:35.015Z",
+                        "paymentReference": null,
+                        "status": "PENDING",
+                        "createdAt": "2026-12-17T08:00:00.000Z",
+                        "updatedAt": "2026-12-17T08:00:00.000Z"
+                      }
+                    ],
+                    "meta": {
+                      "page": 1,
+                      "limit": 10,
+                      "total": 1,
+                      "totalPages": 1
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input or invalid business operation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "statusCode": 400,
+                    "message": "Invalid input or invalid business operation.",
+                    "error": "Bad Request"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing, invalid or expired bearer token.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "statusCode": 401,
+                    "message": "Missing, invalid or expired bearer token.",
+                    "error": "Unauthorized"
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "You are not authorized to perform this action.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "statusCode": 403,
+                    "message": "You are not authorized to perform this action.",
+                    "error": "Forbidden"
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Record not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "statusCode": 404,
+                    "message": "Record not found.",
+                    "error": "Not Found"
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Duplicate record or conflicting state.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "statusCode": 409,
+                    "message": "Duplicate record or conflicting state.",
+                    "error": "Conflict"
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many authentication requests. Try again later.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "statusCode": 429,
+                    "message": "Too many authentication requests. Try again later.",
+                    "error": "Too Many Requests"
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "An unexpected error occurred.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "statusCode": 500,
+                    "message": "An unexpected error occurred.",
+                    "error": "Internal Server Error"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "jwt": []
+          }
+        ],
+        "summary": "List transactions you may access",
+        "tags": [
+          "Transactions"
+        ]
+      }
+    },
+    "/api/v1/transactions/{id}": {
+      "get": {
+        "description": "Participant or administrator only. Unrelated users receive 404 to prevent disclosure of private records.\n\nJWT required. Roles: BUYER, SELLER, ADMIN.",
+        "operationId": "TransactionsController_findOne",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "description": "Positive integer resource identifier returned by a create or list endpoint.",
+            "schema": {
+              "example": 1,
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful operation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "id": 1,
+                    "buyerId": 2,
+                    "sellerId": 1,
+                    "productName": "Samsung Galaxy A54",
+                    "description": "128GB smartphone in good condition",
+                    "amount": "180000.00",
+                    "currency": "RWF",
+                    "deliveryLocation": "Kigali",
+                    "deliveryDate": "2026-12-24T11:36:35.015Z",
+                    "paymentReference": null,
+                    "status": "PENDING",
+                    "createdAt": "2026-12-17T08:00:00.000Z",
+                    "updatedAt": "2026-12-17T08:00:00.000Z"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input or invalid business operation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "statusCode": 400,
+                    "message": "Invalid input or invalid business operation.",
+                    "error": "Bad Request"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing, invalid or expired bearer token.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "statusCode": 401,
+                    "message": "Missing, invalid or expired bearer token.",
+                    "error": "Unauthorized"
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "You are not authorized to perform this action.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "statusCode": 403,
+                    "message": "You are not authorized to perform this action.",
+                    "error": "Forbidden"
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Record not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "statusCode": 404,
+                    "message": "Record not found.",
+                    "error": "Not Found"
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Duplicate record or conflicting state.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "statusCode": 409,
+                    "message": "Duplicate record or conflicting state.",
+                    "error": "Conflict"
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many authentication requests. Try again later.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "statusCode": 429,
+                    "message": "Too many authentication requests. Try again later.",
+                    "error": "Too Many Requests"
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "An unexpected error occurred.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "statusCode": 500,
+                    "message": "An unexpected error occurred.",
+                    "error": "Internal Server Error"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "jwt": []
+          }
+        ],
+        "summary": "View a private transaction",
+        "tags": [
+          "Transactions"
+        ]
+      },
+      "delete": {
+        "description": "Owning buyer only. Only PENDING records without a complaint may be deleted. No other transaction history can be deleted.\n\nJWT required. Roles: BUYER.",
+        "operationId": "TransactionsController_remove",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "description": "Positive integer resource identifier returned by a create or list endpoint.",
+            "schema": {
+              "example": 1,
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Deleted; no response body."
+          },
+          "400": {
+            "description": "Invalid input or invalid business operation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "statusCode": 400,
+                    "message": "Invalid input or invalid business operation.",
+                    "error": "Bad Request"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing, invalid or expired bearer token.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "statusCode": 401,
+                    "message": "Missing, invalid or expired bearer token.",
+                    "error": "Unauthorized"
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "You are not authorized to perform this action.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "statusCode": 403,
+                    "message": "You are not authorized to perform this action.",
+                    "error": "Forbidden"
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Record not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "statusCode": 404,
+                    "message": "Record not found.",
+                    "error": "Not Found"
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Duplicate record or conflicting state.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "statusCode": 409,
+                    "message": "Duplicate record or conflicting state.",
+                    "error": "Conflict"
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many authentication requests. Try again later.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "statusCode": 429,
+                    "message": "Too many authentication requests. Try again later.",
+                    "error": "Too Many Requests"
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "An unexpected error occurred.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "statusCode": 500,
+                    "message": "An unexpected error occurred.",
+                    "error": "Internal Server Error"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "jwt": []
+          }
+        ],
+        "summary": "Delete your pending purchase record",
+        "tags": [
+          "Transactions"
+        ]
+      }
+    },
+    "/api/v1/transactions/{id}/status": {
+      "patch": {
+        "description": "Seller: PENDING → CONFIRMED/REJECTED, PAYMENT_RECORDED → DISPATCHED. Buyer: PENDING/CONFIRMED → CANCELLED, DISPATCHED → DELIVERED. You must own or participate in this transaction. Direct DISPUTED/PAYMENT_RECORDED changes are forbidden.\n\nJWT required. Roles: BUYER, SELLER.",
+        "operationId": "TransactionsController_status",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "description": "Positive integer resource identifier returned by a create or list endpoint.",
+            "schema": {
+              "example": 1,
+              "type": "number"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateTransactionStatusDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful operation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "id": 1,
+                    "buyerId": 2,
+                    "sellerId": 1,
+                    "productName": "Samsung Galaxy A54",
+                    "description": "128GB smartphone in good condition",
+                    "amount": "180000.00",
+                    "currency": "RWF",
+                    "deliveryLocation": "Kigali",
+                    "deliveryDate": "2026-12-24T11:36:35.015Z",
+                    "paymentReference": null,
+                    "status": "CONFIRMED",
+                    "createdAt": "2026-12-17T08:00:00.000Z",
+                    "updatedAt": "2026-12-17T08:00:00.000Z"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input or invalid business operation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "statusCode": 400,
+                    "message": "Invalid input or invalid business operation.",
+                    "error": "Bad Request"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing, invalid or expired bearer token.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "statusCode": 401,
+                    "message": "Missing, invalid or expired bearer token.",
+                    "error": "Unauthorized"
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "You are not authorized to perform this action.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "statusCode": 403,
+                    "message": "You are not authorized to perform this action.",
+                    "error": "Forbidden"
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Record not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "statusCode": 404,
+                    "message": "Record not found.",
+                    "error": "Not Found"
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Duplicate record or conflicting state.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "statusCode": 409,
+                    "message": "Duplicate record or conflicting state.",
+                    "error": "Conflict"
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many authentication requests. Try again later.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "statusCode": 429,
+                    "message": "Too many authentication requests. Try again later.",
+                    "error": "Too Many Requests"
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "An unexpected error occurred.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "statusCode": 500,
+                    "message": "An unexpected error occurred.",
+                    "error": "Internal Server Error"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "jwt": []
+          }
+        ],
+        "summary": "Perform an authorized transaction action",
+        "tags": [
+          "Transactions"
+        ]
+      }
+    },
+    "/api/v1/transactions/{id}/payment": {
+      "patch": {
+        "description": "Owning buyer only, after CONFIRMED. Sets PAYMENT_RECORDED atomically. References are user-declared and do not independently confirm a payment.\n\nJWT required. Roles: BUYER.",
+        "operationId": "TransactionsController_payment",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "description": "Positive integer resource identifier returned by a create or list endpoint.",
+            "schema": {
+              "example": 1,
+              "type": "number"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RecordPaymentDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful operation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "id": 1,
+                    "buyerId": 2,
+                    "sellerId": 1,
+                    "productName": "Samsung Galaxy A54",
+                    "description": "128GB smartphone in good condition",
+                    "amount": "180000.00",
+                    "currency": "RWF",
+                    "deliveryLocation": "Kigali",
+                    "deliveryDate": "2026-12-24T11:36:35.015Z",
+                    "paymentReference": "DEMO-MOMO-123456",
+                    "status": "PAYMENT_RECORDED",
+                    "createdAt": "2026-12-17T08:00:00.000Z",
+                    "updatedAt": "2026-12-17T08:00:00.000Z"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input or invalid business operation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "statusCode": 400,
+                    "message": "Invalid input or invalid business operation.",
+                    "error": "Bad Request"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing, invalid or expired bearer token.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "statusCode": 401,
+                    "message": "Missing, invalid or expired bearer token.",
+                    "error": "Unauthorized"
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "You are not authorized to perform this action.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "statusCode": 403,
+                    "message": "You are not authorized to perform this action.",
+                    "error": "Forbidden"
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Record not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "statusCode": 404,
+                    "message": "Record not found.",
+                    "error": "Not Found"
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Duplicate record or conflicting state.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "statusCode": 409,
+                    "message": "Duplicate record or conflicting state.",
+                    "error": "Conflict"
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many authentication requests. Try again later.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "statusCode": 429,
+                    "message": "Too many authentication requests. Try again later.",
+                    "error": "Too Many Requests"
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "An unexpected error occurred.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "statusCode": 500,
+                    "message": "An unexpected error occurred.",
+                    "error": "Internal Server Error"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "jwt": []
+          }
+        ],
+        "summary": "Record a payment reference",
+        "tags": [
+          "Transactions"
+        ]
+      }
+    },
+    "/api/v1/complaints": {
+      "post": {
+        "description": "Owning buyer only. One complaint per transaction. Eligible purchases become DISPUTED atomically. NON_DELIVERY requires a passed deadline; delivered purchases allow WRONG_PRODUCT/DAMAGED_PRODUCT. A complaint does not establish fraud and does not automatically suspend a seller.\n\nJWT required. Roles: BUYER.",
+        "operationId": "ComplaintsController_create",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateComplaintDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful operation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "id": 1,
+                    "transactionId": 1,
+                    "category": "PAYMENT_ISSUE",
+                    "description": "The agreed payment reference is disputed.",
+                    "evidenceReference": "DEMO-MOMO-123456",
+                    "status": "PENDING",
+                    "previousTransactionStatus": "PAYMENT_RECORDED",
+                    "adminResponse": null,
+                    "reviewedById": null,
+                    "resolvedAt": null,
+                    "createdAt": "2026-12-17T08:00:00.000Z",
+                    "updatedAt": "2026-12-17T08:00:00.000Z"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input or invalid business operation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "statusCode": 400,
+                    "message": "Invalid input or invalid business operation.",
+                    "error": "Bad Request"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing, invalid or expired bearer token.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "statusCode": 401,
+                    "message": "Missing, invalid or expired bearer token.",
+                    "error": "Unauthorized"
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "You are not authorized to perform this action.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "statusCode": 403,
+                    "message": "You are not authorized to perform this action.",
+                    "error": "Forbidden"
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Record not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "statusCode": 404,
+                    "message": "Record not found.",
+                    "error": "Not Found"
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Duplicate record or conflicting state.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "statusCode": 409,
+                    "message": "Duplicate record or conflicting state.",
+                    "error": "Conflict"
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many authentication requests. Try again later.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "statusCode": 429,
+                    "message": "Too many authentication requests. Try again later.",
+                    "error": "Too Many Requests"
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "An unexpected error occurred.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "statusCode": 500,
+                    "message": "An unexpected error occurred.",
+                    "error": "Internal Server Error"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "jwt": []
+          }
+        ],
+        "summary": "Submit a private transaction complaint",
+        "tags": [
+          "Complaints"
+        ]
+      },
+      "get": {
+        "description": "Buyers see complaints on their purchases, sellers see complaints involving their business, and administrators see all complaints.\n\nJWT required. Roles: BUYER, SELLER, ADMIN.",
+        "operationId": "ComplaintsController_list",
+        "parameters": [
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "minimum": 1,
+              "maximum": 1000000,
+              "default": 1,
+              "example": 1,
+              "type": "integer"
+            }
+          },
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "minimum": 1,
+              "maximum": 100,
+              "default": 10,
+              "example": 10,
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful operation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "data": [
+                      {
+                        "id": 1,
+                        "transactionId": 1,
+                        "category": "PAYMENT_ISSUE",
+                        "description": "The agreed payment reference is disputed.",
+                        "evidenceReference": "DEMO-MOMO-123456",
+                        "status": "PENDING",
+                        "previousTransactionStatus": "PAYMENT_RECORDED",
+                        "adminResponse": null,
+                        "reviewedById": null,
+                        "resolvedAt": null,
+                        "createdAt": "2026-12-17T08:00:00.000Z",
+                        "updatedAt": "2026-12-17T08:00:00.000Z"
+                      }
+                    ],
+                    "meta": {
+                      "page": 1,
+                      "limit": 10,
+                      "total": 1,
+                      "totalPages": 1
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input or invalid business operation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "statusCode": 400,
+                    "message": "Invalid input or invalid business operation.",
+                    "error": "Bad Request"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing, invalid or expired bearer token.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "statusCode": 401,
+                    "message": "Missing, invalid or expired bearer token.",
+                    "error": "Unauthorized"
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "You are not authorized to perform this action.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "statusCode": 403,
+                    "message": "You are not authorized to perform this action.",
+                    "error": "Forbidden"
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Record not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "statusCode": 404,
+                    "message": "Record not found.",
+                    "error": "Not Found"
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Duplicate record or conflicting state.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "statusCode": 409,
+                    "message": "Duplicate record or conflicting state.",
+                    "error": "Conflict"
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many authentication requests. Try again later.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "statusCode": 429,
+                    "message": "Too many authentication requests. Try again later.",
+                    "error": "Too Many Requests"
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "An unexpected error occurred.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "statusCode": 500,
+                    "message": "An unexpected error occurred.",
+                    "error": "Internal Server Error"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "jwt": []
+          }
+        ],
+        "summary": "List private complaints you may access",
+        "tags": [
+          "Complaints"
+        ]
+      }
+    },
+    "/api/v1/complaints/{id}": {
+      "get": {
+        "description": "Related buyer, seller or administrator only. Unrelated users receive 404. Includes administrator response, reviewer and resolution time.\n\nJWT required. Roles: BUYER, SELLER, ADMIN.",
+        "operationId": "ComplaintsController_findOne",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "description": "Positive integer resource identifier returned by a create or list endpoint.",
+            "schema": {
+              "example": 1,
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful operation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "id": 1,
+                    "transactionId": 1,
+                    "category": "PAYMENT_ISSUE",
+                    "description": "The agreed payment reference is disputed.",
+                    "evidenceReference": "DEMO-MOMO-123456",
+                    "status": "PENDING",
+                    "previousTransactionStatus": "PAYMENT_RECORDED",
+                    "adminResponse": null,
+                    "reviewedById": null,
+                    "resolvedAt": null,
+                    "createdAt": "2026-12-17T08:00:00.000Z",
+                    "updatedAt": "2026-12-17T08:00:00.000Z"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input or invalid business operation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "statusCode": 400,
+                    "message": "Invalid input or invalid business operation.",
+                    "error": "Bad Request"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing, invalid or expired bearer token.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "statusCode": 401,
+                    "message": "Missing, invalid or expired bearer token.",
+                    "error": "Unauthorized"
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "You are not authorized to perform this action.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "statusCode": 403,
+                    "message": "You are not authorized to perform this action.",
+                    "error": "Forbidden"
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Record not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "statusCode": 404,
+                    "message": "Record not found.",
+                    "error": "Not Found"
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Duplicate record or conflicting state.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "statusCode": 409,
+                    "message": "Duplicate record or conflicting state.",
+                    "error": "Conflict"
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many authentication requests. Try again later.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "statusCode": 429,
+                    "message": "Too many authentication requests. Try again later.",
+                    "error": "Too Many Requests"
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "An unexpected error occurred.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "statusCode": 500,
+                    "message": "An unexpected error occurred.",
+                    "error": "Internal Server Error"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "jwt": []
+          }
+        ],
+        "summary": "View a private complaint and its outcome",
+        "tags": [
+          "Complaints"
+        ]
+      }
+    },
+    "/api/v1/complaints/{id}/resolve": {
+      "patch": {
+        "description": "ADMIN only. PENDING → UNDER_REVIEW/RESOLVED/REJECTED; UNDER_REVIEW → RESOLVED/REJECTED. A response is required. Final decisions restore the pre-dispute transaction status by default; a justified RESOLVED decision may record DELIVERED. Final decisions cannot be overwritten.\n\nJWT required. Roles: ADMIN.",
+        "operationId": "ComplaintsController_resolve",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "description": "Positive integer resource identifier returned by a create or list endpoint.",
+            "schema": {
+              "example": 1,
+              "type": "number"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ResolveComplaintDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful operation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "id": 1,
+                    "transactionId": 1,
+                    "category": "PAYMENT_ISSUE",
+                    "description": "The agreed payment reference is disputed.",
+                    "evidenceReference": "DEMO-MOMO-123456",
+                    "status": "RESOLVED",
+                    "previousTransactionStatus": "PAYMENT_RECORDED",
+                    "adminResponse": "Both parties confirmed delivery.",
+                    "reviewedById": 1,
+                    "resolvedAt": "2026-12-17T10:00:00.000Z",
+                    "createdAt": "2026-12-17T08:00:00.000Z",
+                    "updatedAt": "2026-12-17T08:00:00.000Z"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input or invalid business operation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "statusCode": 400,
+                    "message": "Invalid input or invalid business operation.",
+                    "error": "Bad Request"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing, invalid or expired bearer token.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "statusCode": 401,
+                    "message": "Missing, invalid or expired bearer token.",
+                    "error": "Unauthorized"
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "You are not authorized to perform this action.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "statusCode": 403,
+                    "message": "You are not authorized to perform this action.",
+                    "error": "Forbidden"
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Record not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "statusCode": 404,
+                    "message": "Record not found.",
+                    "error": "Not Found"
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Duplicate record or conflicting state.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "statusCode": 409,
+                    "message": "Duplicate record or conflicting state.",
+                    "error": "Conflict"
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many authentication requests. Try again later.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "statusCode": 429,
+                    "message": "Too many authentication requests. Try again later.",
+                    "error": "Too Many Requests"
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "An unexpected error occurred.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "statusCode": 500,
+                    "message": "An unexpected error occurred.",
+                    "error": "Internal Server Error"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "jwt": []
+          }
+        ],
+        "summary": "Review or finalize a complaint",
+        "tags": [
+          "Complaints"
+        ]
+      }
+    },
+    "/api/v1/health": {
+      "get": {
+        "description": "Deployment readiness check. Returns no hostnames, credentials, database names or internal errors. HTTP 503 if the database is unavailable.\n\nPublic; no token required.",
+        "operationId": "HealthController_check",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful operation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "status": "ok",
+                    "application": "up",
+                    "database": "up"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input or invalid business operation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "statusCode": 400,
+                    "message": "Invalid input or invalid business operation.",
+                    "error": "Bad Request"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing, invalid or expired bearer token.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "statusCode": 401,
+                    "message": "Missing, invalid or expired bearer token.",
+                    "error": "Unauthorized"
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "You are not authorized to perform this action.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "statusCode": 403,
+                    "message": "You are not authorized to perform this action.",
+                    "error": "Forbidden"
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Record not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "statusCode": 404,
+                    "message": "Record not found.",
+                    "error": "Not Found"
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Duplicate record or conflicting state.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "statusCode": 409,
+                    "message": "Duplicate record or conflicting state.",
+                    "error": "Conflict"
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many authentication requests. Try again later.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "statusCode": 429,
+                    "message": "Too many authentication requests. Try again later.",
+                    "error": "Too Many Requests"
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "An unexpected error occurred.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "statusCode": 500,
+                    "message": "An unexpected error occurred.",
+                    "error": "Internal Server Error"
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Database unavailable.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "status": "degraded",
+                    "application": "up",
+                    "database": "down"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "summary": "Check application and database connectivity",
+        "tags": [
+          "Health"
+        ]
+      }
+    }
+  },
+  "info": {
+    "title": "TrustFirst Lite API",
+    "description": "A RESTful API for online seller verification, transaction management and fraud reporting.\n\nVerify Before You Pay. Verification indicates a manual review, not a guarantee of honesty. Social accounts and payment references are user-declared. Complaints do not establish fraud. Use fictional demonstration data only.",
+    "version": "1.0.0",
+    "contact": {}
+  },
+  "tags": [
+    {
+      "name": "Authentication",
+      "description": ""
+    },
+    {
+      "name": "Sellers",
+      "description": ""
+    },
+    {
+      "name": "Social Accounts",
+      "description": ""
+    },
+    {
+      "name": "Transactions",
+      "description": ""
+    },
+    {
+      "name": "Complaints",
+      "description": ""
+    },
+    {
+      "name": "Health",
+      "description": ""
+    }
+  ],
+  "servers": [],
+  "components": {
+    "securitySchemes": {
+      "jwt": {
+        "scheme": "bearer",
+        "bearerFormat": "JWT",
+        "type": "http",
+        "description": "Log in and paste accessToken here without the word Bearer."
+      }
+    },
+    "schemas": {
+      "RegisterDto": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string",
+            "example": "pius@example.com",
+            "maxLength": 254
+          },
+          "password": {
+            "type": "string",
+            "example": "DemoPassword123!",
+            "minLength": 8,
+            "maxLength": 72,
+            "description": "8–72 characters; at most 72 UTF-8 bytes. Passwords are never trimmed."
+          },
+          "name": {
+            "type": "string",
+            "example": "Pius",
+            "maxLength": 100
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "BUYER",
+              "SELLER"
+            ],
+            "example": "SELLER",
+            "description": "Public registration never permits ADMIN."
+          }
+        },
+        "required": [
+          "email",
+          "password",
+          "name",
+          "role"
+        ]
+      },
+      "LoginDto": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string",
+            "example": "pius@example.com",
+            "maxLength": 254
+          },
+          "password": {
+            "type": "string",
+            "example": "DemoPassword123!",
+            "minLength": 8,
+            "maxLength": 72,
+            "description": "8–72 characters; at most 72 UTF-8 bytes. Passwords are never trimmed."
+          }
+        },
+        "required": [
+          "email",
+          "password"
+        ]
+      },
+      "CreateSellerDto": {
+        "type": "object",
+        "properties": {
+          "businessName": {
+            "type": "string",
+            "example": "Pius Phones",
+            "maxLength": 150
+          },
+          "description": {
+            "type": "string",
+            "example": "We sell smartphones and accessories.",
+            "maxLength": 2000
+          },
+          "phone": {
+            "type": "string",
+            "example": "0780000000",
+            "description": "Business contact: 7–15 digits, optionally starting with +."
+          },
+          "location": {
+            "type": "string",
+            "example": "Kigali",
+            "maxLength": 200
+          }
+        },
+        "required": [
+          "businessName",
+          "phone",
+          "location"
+        ]
+      },
+      "UpdateSellerDto": {
+        "type": "object",
+        "properties": {
+          "businessName": {
+            "type": "string",
+            "example": "Pius Phones",
+            "maxLength": 150
+          },
+          "description": {
+            "type": "string",
+            "example": "We sell smartphones and accessories.",
+            "maxLength": 2000
+          },
+          "phone": {
+            "type": "string",
+            "example": "0780000000",
+            "description": "Business contact: 7–15 digits, optionally starting with +."
+          },
+          "location": {
+            "type": "string",
+            "example": "Kigali",
+            "maxLength": 200
+          }
+        }
+      },
+      "VerifySellerDto": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "VERIFIED",
+              "REJECTED",
+              "SUSPENDED"
+            ],
+            "example": "VERIFIED"
+          },
+          "note": {
+            "type": "string",
+            "example": "Demonstration seller information reviewed.",
+            "description": "Private review note; never included in public search.",
+            "maxLength": 2000
+          }
+        },
+        "required": [
+          "status",
+          "note"
+        ]
+      },
+      "CreateSocialAccountDto": {
+        "type": "object",
+        "properties": {
+          "platform": {
+            "type": "string",
+            "enum": [
+              "INSTAGRAM",
+              "FACEBOOK",
+              "TIKTOK",
+              "WHATSAPP",
+              "OTHER"
+            ],
+            "example": "INSTAGRAM"
+          },
+          "username": {
+            "type": "string",
+            "example": "pius_phones_rw",
+            "description": "Trimmed, lowercased, and leading @ characters removed. Globally unique per platform.",
+            "maxLength": 100
+          },
+          "profileUrl": {
+            "type": "string",
+            "example": "https://www.instagram.com/pius_phones_rw/",
+            "maxLength": 500,
+            "description": "Seller-declared HTTP(S) profile URL; this API does not verify external ownership."
+          }
+        },
+        "required": [
+          "platform",
+          "username",
+          "profileUrl"
+        ]
+      },
+      "UpdateSocialAccountDto": {
+        "type": "object",
+        "properties": {
+          "platform": {
+            "type": "string",
+            "enum": [
+              "INSTAGRAM",
+              "FACEBOOK",
+              "TIKTOK",
+              "WHATSAPP",
+              "OTHER"
+            ],
+            "example": "INSTAGRAM"
+          },
+          "username": {
+            "type": "string",
+            "example": "pius_phones_rw",
+            "description": "Trimmed, lowercased, and leading @ characters removed. Globally unique per platform.",
+            "maxLength": 100
+          },
+          "profileUrl": {
+            "type": "string",
+            "example": "https://www.instagram.com/pius_phones_rw/",
+            "maxLength": 500,
+            "description": "Seller-declared HTTP(S) profile URL; this API does not verify external ownership."
+          }
+        }
+      },
+      "CreateTransactionDto": {
+        "type": "object",
+        "properties": {
+          "sellerId": {
+            "type": "number",
+            "example": 1,
+            "description": "ID of a currently VERIFIED seller.",
+            "minimum": 1
+          },
+          "productName": {
+            "type": "string",
+            "example": "Samsung Galaxy A54",
+            "maxLength": 150
+          },
+          "description": {
+            "type": "string",
+            "example": "128GB smartphone in good condition",
+            "maxLength": 2000
+          },
+          "amount": {
+            "oneOf": [
+              {
+                "type": "string",
+                "example": "180000.00"
+              },
+              {
+                "type": "number",
+                "example": 180000
+              }
+            ],
+            "description": "Positive amount, up to 12 integer digits and 2 decimal places. Prefer a decimal string. Stored as PostgreSQL DECIMAL(14,2); returned as a string."
+          },
+          "currency": {
+            "type": "string",
+            "example": "RWF",
+            "default": "RWF",
+            "description": "Three uppercase currency letters. No conversion or payment processing is performed."
+          },
+          "deliveryLocation": {
+            "type": "string",
+            "example": "Kigali",
+            "maxLength": 200
+          },
+          "deliveryDate": {
+            "type": "string",
+            "example": "2026-12-24T11:36:35.269Z",
+            "format": "date-time",
+            "description": "Future ISO 8601 timestamp with timezone, e.g. ending in Z. Choose a future value at testing time."
+          }
+        },
+        "required": [
+          "sellerId",
+          "productName",
+          "amount",
+          "deliveryLocation",
+          "deliveryDate"
+        ]
+      },
+      "UpdateTransactionStatusDto": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "CONFIRMED",
+              "REJECTED",
+              "DISPATCHED",
+              "DELIVERED",
+              "CANCELLED"
+            ],
+            "example": "CONFIRMED",
+            "description": "Seller: CONFIRMED, REJECTED, DISPATCHED. Buyer: DELIVERED, CANCELLED. Payment and disputes use their own endpoints."
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "RecordPaymentDto": {
+        "type": "object",
+        "properties": {
+          "paymentReference": {
+            "type": "string",
+            "example": "DEMO-MOMO-123456",
+            "maxLength": 150,
+            "description": "User-declared evidence; the API does not independently confirm payment."
+          }
+        },
+        "required": [
+          "paymentReference"
+        ]
+      },
+      "CreateComplaintDto": {
+        "type": "object",
+        "properties": {
+          "transactionId": {
+            "type": "number",
+            "example": 1,
+            "minimum": 1,
+            "description": "Your own paid, dispatched or delivered transaction. One complaint per transaction."
+          },
+          "category": {
+            "type": "string",
+            "enum": [
+              "NON_DELIVERY",
+              "WRONG_PRODUCT",
+              "DAMAGED_PRODUCT",
+              "PAYMENT_ISSUE",
+              "SUSPECTED_FRAUD",
+              "OTHER"
+            ],
+            "example": "PAYMENT_ISSUE",
+            "description": "NON_DELIVERY requires a passed delivery deadline. Delivered transactions accept WRONG_PRODUCT or DAMAGED_PRODUCT only."
+          },
+          "description": {
+            "type": "string",
+            "example": "The seller disputes the payment reference I recorded.",
+            "maxLength": 3000
+          },
+          "evidenceReference": {
+            "type": "string",
+            "example": "DEMO-MOMO-123456",
+            "maxLength": 500,
+            "description": "Fictional reference or description of evidence; no file upload or external payment verification."
+          }
+        },
+        "required": [
+          "transactionId",
+          "category",
+          "description"
+        ]
+      },
+      "ResolveComplaintDto": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "UNDER_REVIEW",
+              "RESOLVED",
+              "REJECTED"
+            ],
+            "example": "UNDER_REVIEW"
+          },
+          "adminResponse": {
+            "type": "string",
+            "example": "The complaint is being investigated.",
+            "maxLength": 3000,
+            "description": "Required for every review or final decision. Visible only to participants and administrators."
+          },
+          "transactionStatus": {
+            "type": "string",
+            "enum": [
+              "PAYMENT_RECORDED",
+              "DISPATCHED",
+              "DELIVERED"
+            ],
+            "example": "DELIVERED",
+            "description": "Final decisions only. Defaults to the pre-dispute status. RESOLVED may also record DELIVERED when justified by the response; REJECTED must restore the pre-dispute status. Omit for UNDER_REVIEW."
+          }
+        },
+        "required": [
+          "status",
+          "adminResponse"
+        ]
+      }
+    }
+  }
+}

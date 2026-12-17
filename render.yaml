@@ -1,0 +1,33 @@
+# https://render.com/docs/blueprint-spec
+# Secret values are entered in Render; never commit your .env file.
+services:
+  - type: web
+    name: trustfirst-lite
+    runtime: node
+    plan: free
+    region: ohio
+    repo: https://github.com/juniorpius/trustfirst_exam-
+    branch: main
+    buildCommand: npm run render:build
+    startCommand: npm run render:start
+    healthCheckPath: /api/v1/health
+    autoDeployTrigger: commit
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        sync: false
+      - key: DIRECT_URL
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_EXPIRES_IN_SECONDS
+        value: "3600"
+      - key: BCRYPT_ROUNDS
+        value: "12"
+      - key: AUTH_RATE_LIMIT
+        value: "10"
+      - key: AUTH_RATE_TTL_MS
+        value: "60000"
+      - key: SEED_DEMO
+        value: "false"

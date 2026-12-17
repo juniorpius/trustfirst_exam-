@@ -1,0 +1,149 @@
+generator client {
+  provider = "prisma-client"
+  output = "../src/generated/prisma"
+  moduleFormat = "cjs"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Role {
+  BUYER
+  SELLER
+  ADMIN
+}
+
+enum VerificationStatus {
+  PENDING
+  VERIFIED
+  REJECTED
+  SUSPENDED
+}
+
+enum SocialPlatform {
+  INSTAGRAM
+  FACEBOOK
+  TIKTOK
+  WHATSAPP
+  OTHER
+}
+
+enum TransactionStatus {
+  PENDING
+  CONFIRMED
+  PAYMENT_RECORDED
+  DISPATCHED
+  DELIVERED
+  CANCELLED
+  REJECTED
+  DISPUTED
+}
+
+enum ComplaintCategory {
+  NON_DELIVERY
+  WRONG_PRODUCT
+  DAMAGED_PRODUCT
+  PAYMENT_ISSUE
+  SUSPECTED_FRAUD
+  OTHER
+}
+
+enum ComplaintStatus {
+  PENDING
+  UNDER_REVIEW
+  RESOLVED
+  REJECTED
+}
+
+model User {
+  id                 Int         @id @default(autoincrement())
+  name               String      @db.VarChar(100)
+  email              String      @unique @db.VarChar(254)
+  password           String      @db.VarChar(60)
+  role               Role
+  createdAt          DateTime    @default(now())
+  updatedAt          DateTime    @updatedAt
+  seller             Seller?
+  transactions       Transaction[] @relation("BuyerTransactions")
+  reviewedComplaints Complaint[] @relation("ComplaintReviewer")
+}
+
+model Seller {
+  id                 Int                @id @default(autoincrement())
+  userId             Int                @unique
+  businessName       String             @db.VarChar(150)
+  description        String?            @db.VarChar(2000)
+  phone              String             @db.VarChar(16)
+  location           String             @db.VarChar(200)
+  verificationStatus VerificationStatus @default(PENDING)
+  verificationNote   String?            @db.VarChar(2000)
+  verifiedAt         DateTime?
+  createdAt          DateTime           @default(now())
+  updatedAt          DateTime           @updatedAt
+  user               User               @relation(fields: [userId], references: [id], onDelete: Restrict)
+  socialAccounts     SocialAccount[]
+  transactions       Transaction[]
+
+  @@index([verificationStatus])
+  @@index([businessName])
+}
+
+model SocialAccount {
+  id         Int            @id @default(autoincrement())
+  sellerId   Int
+  platform   SocialPlatform
+  username   String         @db.VarChar(100)
+  profileUrl String         @db.VarChar(500)
+  createdAt  DateTime       @default(now())
+  updatedAt  DateTime       @updatedAt
+  seller     Seller         @relation(fields: [sellerId], references: [id], onDelete: Restrict)
+
+  @@unique([platform, username])
+  @@index([sellerId])
+  @@index([username])
+}
+
+model Transaction {
+  id               Int               @id @default(autoincrement())
+  buyerId          Int
+  sellerId         Int
+  productName      String            @db.VarChar(150)
+  description      String?           @db.VarChar(2000)
+  amount           Decimal           @db.Decimal(14, 2)
+  currency         String            @default("RWF") @db.VarChar(3)
+  deliveryLocation String            @db.VarChar(200)
+  deliveryDate     DateTime
+  paymentReference String?           @db.VarChar(150)
+  status           TransactionStatus @default(PENDING)
+  createdAt        DateTime          @default(now())
+  updatedAt        DateTime          @updatedAt
+  buyer            User              @relation("BuyerTransactions", fields: [buyerId], references: [id], onDelete: Restrict)
+  seller           Seller            @relation(fields: [sellerId], references: [id], onDelete: Restrict)
+  complaint        Complaint?
+
+  @@index([buyerId, createdAt])
+  @@index([sellerId, createdAt])
+  @@index([status])
+}
+
+model Complaint {
+  id                        Int                @id @default(autoincrement())
+  transactionId             Int                @unique
+  category                  ComplaintCategory
+  description               String             @db.VarChar(3000)
+  evidenceReference         String?            @db.VarChar(500)
+  status                    ComplaintStatus    @default(PENDING)
+  adminResponse             String?            @db.VarChar(3000)
+  reviewedById              Int?
+  resolvedAt                DateTime?
+  // Keeps the exact status to restore when a dispute is closed.
+  previousTransactionStatus TransactionStatus
+  createdAt                 DateTime           @default(now())
+  updatedAt                 DateTime           @updatedAt
+  transaction               Transaction        @relation(fields: [transactionId], references: [id], onDelete: Restrict)
+  reviewedBy                User?              @relation("ComplaintReviewer", fields: [reviewedById], references: [id], onDelete: Restrict)
+
+  @@index([status, createdAt])
+  @@index([reviewedById])
+}
